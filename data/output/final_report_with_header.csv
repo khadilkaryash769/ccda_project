@@ -1,0 +1,6 @@
+card_number,first_name,last_name,card_type,outstanding_amount,remaining_credit_limit,credit_transactions,debit_transactions
+4111111111111111	Aarav	Sharma	Platinum	650.00	149350.00	1	2
+4111111111111112	Neha	Joshi	Platinum	3200.00	196800.00	1	1
+5555555555554444	Priya	Patil	Gold	3100.00	96900.00	1	1
+5555555555554445	Kabir	Mehta	Gold	1100.00	123900.00	1	1
+4000000000009995	Rohan	Kulkarni	Classic	3500.00	71500.00	1	1

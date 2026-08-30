@@ -1,0 +1,74 @@
+-- CCDA Hive L1 reference + transaction tables
+-- Run with: hive -f 04.Hive_L1_DDL_CCDA.txt
+
+CREATE DATABASE IF NOT EXISTS ccda_l1;
+
+CREATE TABLE IF NOT EXISTS ccda_l1.country (
+  country_id INT,
+  country_name STRING,
+  country_code STRING
+) STORED AS PARQUET;
+
+CREATE TABLE IF NOT EXISTS ccda_l1.city (
+  city_id INT,
+  city_name STRING,
+  country_id INT
+) STORED AS PARQUET;
+
+CREATE TABLE IF NOT EXISTS ccda_l1.address (
+  address_id BIGINT,
+  address_line1 STRING,
+  address_line2 STRING,
+  city_id INT,
+  postal_code STRING
+) STORED AS PARQUET;
+
+CREATE TABLE IF NOT EXISTS ccda_l1.tx_type (
+  tx_type_id INT,
+  tx_type_name STRING,
+  tx_category STRING
+) STORED AS PARQUET;
+
+CREATE TABLE IF NOT EXISTS ccda_l1.card_type (
+  card_type_id INT,
+  card_type_name STRING,
+  card_network STRING
+) STORED AS PARQUET;
+
+CREATE TABLE IF NOT EXISTS ccda_l1.card (
+  card_number STRING,
+  card_type_id INT,
+  first_name STRING,
+  last_name STRING,
+  email STRING,
+  mobile STRING,
+  address_id BIGINT,
+  credit_limit DECIMAL(12,2),
+  billing_date DATE,
+  issue_date DATE,
+  expiry_date DATE,
+  status STRING,
+  update_date TIMESTAMP
+) STORED AS PARQUET;
+
+CREATE TABLE IF NOT EXISTS ccda_l1.cc_debit (
+  debit_id BIGINT,
+  card_number STRING,
+  tx_id STRING,
+  tx_type_id INT,
+  tx_datetime TIMESTAMP,
+  amount DECIMAL(12,2),
+  merchant_name STRING,
+  load_datetime TIMESTAMP
+) STORED AS PARQUET;
+
+CREATE TABLE IF NOT EXISTS ccda_l1.cc_paid (
+  paid_id BIGINT,
+  card_number STRING,
+  payment_id STRING,
+  tx_type_id INT,
+  payment_date TIMESTAMP,
+  amount DECIMAL(12,2),
+  payment_mode STRING,
+  update_date TIMESTAMP
+) STORED AS PARQUET;
